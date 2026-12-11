@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121417">
+  <meta name="description" content="Ten pairs of images. Pick the one made by AI in each pair.">
+  <title>Second Look — Spot the AI</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./photos.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="./index.html" aria-label="Second Look home"><span class="mark" aria-hidden="true">◈</span> SECOND LOOK</a>
+      <button class="help-button" id="open-help"><span aria-hidden="true">?</span> How to play</button>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow"><time id="puzzle-date"></time></p>
+      <h1 id="title">Spot the <em>AI.</em></h1>
+      <p class="subtitle">Two images, one made by AI. Pick it in each of the ten pairs.</p>
+    </section>
+    <section id="play" aria-label="Daily puzzle">
+      <div class="game-status">
+        <h2 id="round-title" tabindex="-1"></h2>
+        <span id="theme"></span>
+        <span id="score"></span>
+      </div>
+      <ol class="progress" id="progress" aria-label="Round progress"></ol>
+      <div class="comparison">
+        <article class="card" id="card-a" aria-label="Image A">
+          <figure class="photo-frame">
+            <img id="photo-a" alt="">
+            <span class="badge" aria-hidden="true">A</span>
+            <button type="button" class="zoom" id="zoom-a" aria-label="Enlarge image A" disabled>⤢</button>
+            <span class="image-error" id="error-a" hidden>Image unavailable</span>
+          </figure>
+          <button class="pick" type="button" data-side="a" disabled><span id="pick-a">Pick A</span><kbd aria-hidden="true">1</kbd></button>
+        </article>
+        <article class="card" id="card-b" aria-label="Image B">
+          <figure class="photo-frame">
+            <img id="photo-b" alt="">
+            <span class="badge" aria-hidden="true">B</span>
+            <button type="button" class="zoom" id="zoom-b" aria-label="Enlarge image B" disabled>⤢</button>
+            <span class="image-error" id="error-b" hidden>Image unavailable</span>
+          </figure>
+          <button class="pick" type="button" data-side="b" disabled><span id="pick-b">Pick B</span><kbd aria-hidden="true">2</kbd></button>
+        </article>
+      </div>
+      <p id="load-error" class="load-error" role="status" hidden>A photo couldn’t load. <button id="retry" type="button">Try again</button></p>
+      <div class="feedback" id="feedback" hidden>
+        <div>
+          <p id="verdict" role="status"></p>
+          <p id="reveal"></p>
+          <a id="credit" target="_blank" rel="noopener noreferrer">Original photo ↗</a>
+        </div>
+        <button type="button" class="primary" id="next"><span id="next-label">Next pair</span> <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <section class="results" id="results" aria-labelledby="results-title" hidden>
+      <p class="eyebrow">Puzzle complete</p>
+      <h2 id="results-title" tabindex="-1"></h2>
+      <p id="result-detail"></p>
+      <ol class="result-strip" id="result-strip" aria-label="Your results by round"></ol>
+      <button class="primary" id="share">Share results <span aria-hidden="true">↗</span></button>
+      <p class="share-status" id="share-status" role="status"></p>
+      <textarea class="share-text" id="share-text" rows="3" aria-label="Results to copy" readonly hidden></textarea>
+      <details>
+        <summary>Review the answers</summary>
+        <ol class="review" id="review"></ol>
+      </details>
+      <p class="countdown">Next puzzle in <strong id="countdown"></strong> · Midnight UTC</p>
+    </section>
+    <noscript><p>Turn on JavaScript to play Second Look.</p></noscript>
+  </main>
+  <footer><span>SECOND LOOK</span><span>A new puzzle every day</span></footer>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <form method="dialog"><button class="close" aria-label="Close instructions">×</button></form>
+    <h2 id="help-title">How to play</h2>
+    <ol>
+      <li>Each pair shows two images of the same subject. One is AI-generated and one is a real photo.</li>
+      <li>Use the expand buttons to look closer. Pick the image made by AI, or press <strong>1</strong> for A or <strong>2</strong> for B.</li>
+      <li>Earn a point for each correct pick. After ten rounds, you can share your score without revealing the answers.</li>
+    </ol>
+    <p>Everyone gets the same puzzle. The next one starts at midnight UTC.</p>
+  </dialog>
+  <dialog id="image-dialog" class="image-dialog" aria-label="Enlarged puzzle image">
+    <form method="dialog"><button class="close" aria-label="Close enlarged image">×</button></form>
+    <img id="large-photo" alt="">
+  </dialog>
+</body>
+</html>
